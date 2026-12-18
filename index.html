@@ -1,9 +1,9 @@
 <!doctype html>
-<html>
+<html lang="vi" manifest="offline.appcache">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PS4 Ormoc Jailbreaker</title>
+  <title>PS4 14.04 Jailbreak - Hiệp PS (Tiếng Việt)</title>
   <style>
   *, *::before, *::after {
     box-sizing: border-box;
@@ -323,16 +323,16 @@
   </div>
 
   <div id="Header">
-    <h1>PS4 ORMOC GAMING CONSOLE REPAIR</h1>
+    <h1>HIỆP PS - PS4 14.04 JAILBREAK</h1>
   </div>
 
   <div id="card">
     <div id="brand">
       <div class="brand-left">
         <span class="brand-dot"></span>
-        <span>PlayStation 4 WebKit &amp; Kernel Exploit Host</span>
+        <span>Trình Khai Thác WebKit &amp; Kernel PS4</span>
       </div>
-      <span style="color:#38bdf8;">14.04</span>
+      <span style="color:#38bdf8;">FW 14.04</span>
     </div>
 
     <div class="stage">
@@ -341,11 +341,11 @@
       </div>
 
       <div id="wrap">
-        <span id="state">Initializing...</span>
+        <span id="state">Đang khởi tạo...</span>
         <pre id="out"></pre>
       </div>
 
-      <div id="msg">Restart your console</div>
+      <div id="msg">Thất bại — Hãy khởi động lại máy PS4 và thử lại</div>
 
       <div id="success">
         <div id="success-check">
@@ -353,7 +353,7 @@
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
         </div>
-        <div id="success-label">Jailbreak Successful</div>
+        <div id="success-label">Jailbreak Thành Công!</div>
       </div>
     </div>
   </div>
@@ -370,10 +370,12 @@
          Also supports an opt-in ?webhook=https://discord.com/api/webhooks/...
          (and optional &webhook_ck=1) parameter for capturing the full 14.04 log. */
       var fwMatch = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+      var isFw1404 = false;
       if (fwMatch) {
         var fwMinor = parseInt(fwMatch[2], 16).toString(16);
         if (fwMinor.length < 2) fwMinor = "0" + fwMinor;
         if (fwMatch[1] + "." + fwMinor === "14.04") {
+          isFw1404 = true;
           var whParam = urlParams.get("webhook");
           var whCk = urlParams.get("webhook_ck") === "1";
           if (!whParam && location.search && location.hash) {
@@ -479,7 +481,7 @@
 
       function loaderError() {
         document.body.className = "fail";
-        var m = "Loader files unavailable. Reconnect Wi-Fi and reload index.html to refresh the cache.";
+        var m = "Không tải được file hệ thống. Hãy kết nối lại Wi-Fi và tải lại trang để làm mới bộ nhớ đệm.";
         document.getElementById("msg").textContent = m;
         if (typeof window.__grSendWebhook === "function") {
           try {
@@ -492,8 +494,36 @@
           } catch (e) {}
         }
       }
+
+      if (!isFw1404) {
+        document.body.className = "fail";
+        document.getElementById("msg").textContent =
+          "Host này chỉ hỗ trợ PS4 Firmware 14.04. Vui lòng mở bằng trình duyệt PS4 14.04.";
+      }
+
+      (function bindAppCache() {
+        var ac = window.applicationCache;
+        var st = document.getElementById("state");
+        if (!ac || !st) return;
+        function setSt(txt) {
+          if (document.body.className.indexOf("done") >= 0 || document.body.className.indexOf("fail") >= 0) return;
+          st.textContent = txt;
+        }
+        ac.addEventListener("downloading", function () { setSt("Đang tải bộ nhớ đệm offline..."); }, false);
+        ac.addEventListener("progress", function (e) {
+          if (e && e.lengthComputable && e.total > 0) {
+            setSt("Đang lưu offline " + Math.round((e.loaded / e.total) * 100) + "%...");
+          }
+        }, false);
+        ac.addEventListener("cached", function () { setSt("Đã lưu cache offline 100%!"); }, false);
+        ac.addEventListener("noupdate", function () { setSt("Cache offline đã sẵn sàng!"); }, false);
+        ac.addEventListener("updateready", function () {
+          try { ac.swapCache(); } catch (e) {}
+          setSt("Đã cập nhật bản offline mới!");
+        }, false);
+      })();
     </script>
-	 <footer>Designed by FB: Aladin Fernandez Toel</footer>
+	 <footer>Hiệp PS • 0982440044 • Mua bán trao đổi PlayStation</footer>
     <script type="module" src="./js/jb.js" onerror="loaderError()"></script>
 	<script type="module" src="./rpc_worker.js" onerror="loaderError()"></script>
   </body>

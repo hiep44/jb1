@@ -1,0 +1,22 @@
+CACHE MANIFEST
+# Hiep PS PS4 14.04 AF_UNIX Host - Offline Cache v1.0 (2026-12-18)
+
+CACHE:
+index.html
+logo_raw.png
+rpc_worker.js
+01_fire_bh.js
+bin/goldhen.bin
+bin/goldhen_1404.bin
+js/chain_afunix.js
+js/core.js
+js/int64.js
+js/jb.js
+js/mem.js
+js/ps4_offsets.js
+js/rpc_worker.js
+js/stages/01_fire_bh.js
+js/stages/02_hen_def.js
+
+NETWORK:
+*
